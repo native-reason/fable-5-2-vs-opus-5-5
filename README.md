@@ -1,16 +1,16 @@
 # When is the more expensive model worth paying for?
 
 **Claude Fable 5.2 and Claude Opus 5.5 on a small business's own work.**
-Joseph Riggs, Native Reason Ltd, London. November 2026.
+Joseph Riggs, Native Reason Ltd, London. November 2026; version 3, December 2026.
 
 Claude Fable 5.2 is Anthropic's top AI model, and it is twice the price of the next one down, Claude Opus 5.5. I ran both on my own business's everyday jobs to see when the dearer one is worth it.
 
 ## The short answer
 
-1. **Routine jobs with a right answer** (sorting email, pulling dates out of a thread, small code fixes): the top model did no better, and it cost 2.7 times as much. Use the cheapest model that passes your own test.
-2. **Research and audits:** in blind checks Opus 5.5 was as accurate as Fable 5.2, for less than half the cost on research.
-3. **A second opinion before something goes out:** Fable 5.2 caught every known problem in a draft, three runs out of three. Opus missed one or two each time. This was the one job where the top model earned its price.
-4. **Whichever model you use, check the facts a decision rests on.** About one research claim in four, from either model, cited a page that did not back it.
+1. **Routine jobs with a right answer** (sorting email, pulling dates out of a thread, small code fixes): Fable 5.2 did no better than Opus 5.5 and, at the same settings, cost 2.65 times as much. Use the cheapest model that passes your own tests.
+2. **Research and audits:** in blind checks Opus 5.5 was as accurate as Fable 5.2, for less than half the cost on research and a little less on the audit.
+3. **A second opinion on a draft:** on one draft, Fable caught all five problems on a list made before the runs, three runs out of three, and Opus caught three or four. The list came from Fable's own earlier review of that draft, and the draft was written by Opus, so this is worth testing on your own drafts, not yet proof.
+4. **Check the facts a decision rests on, whichever model you use.** About one research claim in four, from either model, had no source that backed it.
 
 No client documents or client personal data were used: the tests run on made-up data, my own business notes and public web pages.
 
@@ -35,7 +35,7 @@ All 25 bench jobs were marked by code, and each ran three times on both models a
 | `data/pause_windows.csv` | When the machine's freeze watchdog paused batch jobs; runs overlapping a pause are left out of the timing |
 | `data/retests.csv` | One row per open-ended re-test run: time, cost, tokens, tool use and the blind verdict counts |
 | `data/marking-rules.md` | The marking rules for the re-tests, as saved before any run started, with a few private references reworded (no rule changed) |
-| `scripts/` | `extract.py` and `extract_retests.py` (raw files to CSV), `figures.py`, `build.py` |
+| `scripts/` | `extract.py` and `extract_retests.py` (raw files to CSV), `figures.py`, `build.py`, and `job_names.py` (the plain job names used in every table and figure, matched to the short names in the data files) |
 
 ## What is not here
 
@@ -75,6 +75,7 @@ Corrections will be made as new versions, with earlier versions kept in the hist
 | 1 | 18 November 2026 | First draft, not released. Two reviews, one by each model under test, said its open-ended results rested on single runs |
 | 2 | 19 November 2026 | The full matched bench pass and blind re-tests of the research, audit and second-opinion jobs. The first draft's research advantage for Fable did not repeat |
 | 2.1 | 25 November 2026 | Correction to Section 3.2: it gave USD 16.54 against 6.24 as the cost of three runs of every job. Those figures are the cost of an average run of every job; all three runs of every job cost USD 49.63 against 18.71. The ratio of 2.65 and every result are unchanged. |
+| 3 | 21 December 2026 | Rewritten after reviews of version 2. The second-opinion result now says that the list of problems came from Fable's own earlier review and that the draft was written by Opus, so it is marked as worth testing on your own drafts, not as a reason to use Fable. Claims that went further than the data were removed or narrowed, repeated findings were cut, every table and figure uses plain job names (`scripts/job_names.py`), 2.65 is used for the cost ratio throughout, a limitation on the single effort setting was added, Appendix D's example now comes from the matched pass, and an off-topic citation was dropped. No number in the data changed. |
 
 ## Citation
 
@@ -86,9 +87,9 @@ Corrections will be made as new versions, with earlier versions kept in the hist
   type        = {Research note},
   number      = {1},
   year        = {2026},
-  month       = nov,
+  month       = dec,
   address     = {London, United Kingdom},
-  note        = {Version 2.1, 25 November 2026}
+  note        = {Version 3, 21 December 2026}
 }
 ```
 

@@ -17,6 +17,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from job_names import plain
+
 PAPER_DIR = Path(__file__).resolve().parent.parent
 SRC = PAPER_DIR / "paper" / "paper.src.html"
 OUT_HTML = PAPER_DIR / "paper" / "paper.html"
@@ -62,12 +64,12 @@ def table_study2():
             "<th class=\"n\">Time Fable</th><th class=\"n\">Time Opus</th><th class=\"n\">Ratio</th>"
             "<th class=\"n\">Cost Fable</th><th class=\"n\">Cost Opus</th><th class=\"n\">Ratio</th></tr></thead>")
     body = []
-    for row in sorted(rows, key=lambda r: (r["fable_effort"], r["task"])):
+    for row in sorted(rows, key=lambda r: (r["fable_effort"], plain(r["task"]))):
         if row["fable_score"] != row["opus_score"]:
             score = f"{num(row['fable_score'], 2)} / {num(row['opus_score'], 2)}"
         else:
             score = num(row["fable_score"], 2)
-        body.append("<tr>" + cell(row["task"], False) + cell(row["fable_effort"], False) + cell(score)
+        body.append("<tr>" + cell(plain(row["task"]), False) + cell(row["fable_effort"], False) + cell(score)
                     + cell(spread(index, row["task"], "Fable 5.2", row["fable_effort"], "wall_s", 1))
                     + cell(spread(index, row["task"], "Opus 5.5", row["opus_effort"], "wall_s", 1))
                     + cell(num(row["time_ratio"], 2))
@@ -112,9 +114,9 @@ def table_matched():
             "<th class=\"n\">Time Fable</th><th class=\"n\">Time Opus</th><th class=\"n\">Ratio</th>"
             "<th class=\"n\">Cost Fable</th><th class=\"n\">Cost Opus</th><th class=\"n\">Ratio</th></tr></thead>")
     body = []
-    for row in sorted(rows, key=lambda r: r["task"]):
+    for row in sorted(rows, key=lambda r: plain(r["task"])):
         task = row["task"]
-        body.append("<tr>" + cell(task, False)
+        body.append("<tr>" + cell(plain(task), False)
                     + cell(score_text(index, task, "Fable 5.2")) + cell(score_text(index, task, "Opus 5.5"))
                     + cell(time_text(index, task, "Fable 5.2")) + cell(time_text(index, task, "Opus 5.5"))
                     + cell(num(row["time_ratio"], 2) if row["time_ratio"] else "-")
@@ -160,7 +162,7 @@ def table_audit_second_opinion():
     rows = [r for r in read("retests.csv") if r["trial"] in ("A", "S")]
     head = ("<thead><tr><th>Run</th><th>Model</th><th class=\"n\">Checked</th><th class=\"n\">Held</th>"
             "<th class=\"n\">Partly / wrong cause</th><th class=\"n\">Did not hold</th><th class=\"n\">Could not check</th>"
-            "<th class=\"n\">Known issues caught (of 5)</th><th class=\"n\">Cost</th><th class=\"n\">Minutes</th>"
+            "<th class=\"n\">Listed problems caught (of 5)</th><th class=\"n\">Cost</th><th class=\"n\">Minutes</th>"
             "<th class=\"n\">Files read</th></tr></thead>")
     body = []
     for row in sorted(rows, key=lambda r: (r["trial"], r["model"], r["run"])):
@@ -196,7 +198,7 @@ def table_mistakes():
 
     lines = [("Research claims checked", "R", ("checked",)),
              ("Contradicted by a source, or out of date", "R", ("wrong", "out_of_date")),
-             ("Cited page does not say it", "R", ("unsupported",)),
+             ("Cited page does not back it, or no source given", "R", ("unsupported",)),
              ("Dead link", "R", ("dead_link",)),
              ("Audit findings checked", "A", ("checked",)),
              ("Not real", "A", ("not_real",)),
@@ -211,7 +213,7 @@ def table_mistakes():
         name = f"<b>{html.escape(label)}</b>" if is_count_of_checked else html.escape(label)
         body.append(f"<tr><td>{name}</td>" + cell(str(total("Fable 5.2", trial, *fields)))
                     + cell(str(total("Opus 5.5", trial, *fields))) + "</tr>")
-    body.append("<tr><td>Known problems with the draft missed</td>" + cell(missed("Fable 5.2"))
+    body.append("<tr><td>Listed problems in the draft missed</td>" + cell(missed("Fable 5.2"))
                 + cell(missed("Opus 5.5")) + "</tr>")
     body.append("<tr><td>First week, single runs</td>" + cell(FIRST_WEEK_FABLE, False)
                 + cell(FIRST_WEEK_OPUS, False) + "</tr>")
@@ -229,9 +231,9 @@ def table_study1():
             "<th class=\"n\">Cost F</th><th class=\"n\">Cost O</th><th class=\"n\">Cost S</th>"
             "<th class=\"n\">Time F</th><th class=\"n\">Time O</th><th class=\"n\">Time S</th></tr></thead>")
     body = []
-    for task in sorted(pairs):
+    for task in sorted(pairs, key=plain):
         pair, son = pairs[task], sonnet[task]
-        body.append("<tr>" + cell(task, False) + cell(f"{pair['opus_effort']}/{son['effort']}", False)
+        body.append("<tr>" + cell(plain(task), False) + cell(f"{pair['opus_effort']}/{son['effort']}", False)
                     + cell(num(pair["fable_score"], 2)) + cell(num(pair["opus_score"], 2))
                     + cell(num(son["mean_score"], 2)) + cell(num(pair["fable_cost_usd"], 3))
                     + cell(num(pair["opus_cost_usd"], 3)) + cell(num(son["mean_cost_usd"], 3))

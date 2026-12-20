@@ -18,6 +18,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 
+from job_names import plain  # noqa: E402
+
 PAPER_DIR = Path(__file__).resolve().parent.parent
 OUT_DIR = PAPER_DIR / "paper" / "figures"
 # Colours checked with the dataviz palette validator (light mode): both pass CVD and contrast checks.
@@ -93,7 +95,7 @@ def draw_every_run(runs, pairs):
             mean = sum(values) / len(values)
             ax.plot([mean, mean], [y - 0.2, y + 0.2], color=INK, linewidth=1.8, zorder=6)
     ax.set_yticks(range(len(order)))
-    ax.set_yticklabels(order)
+    ax.set_yticklabels([plain(task) for task in order])
     ax.set_ylim(len(order) - 0.4, -0.6)
     ax.set_xscale("log")
     ax.set_xticks([0.03, 0.1, 0.3, 1, 3])
@@ -137,7 +139,7 @@ def draw_ratios(pairs):
         ax.set_title(title, loc="left", fontsize=9, color=INK)
         tidy(ax)
     axes[0].set_yticks(range(len(order)))
-    axes[0].set_yticklabels([p["task"] for p in order])
+    axes[0].set_yticklabels([plain(p["task"]) for p in order])
     axes[0].set_ylim(-0.7, len(order) + 0.5)
     fig.tight_layout()
     save(fig, "fig2-ratios")
@@ -148,7 +150,7 @@ def draw_research(retests):
     rows = [r for r in retests if r["trial"] == "R"]
     style(10)
     fig, ax = plt.subplots(figsize=(6.6, 3.6))
-    markers = {"R1": ("o", "packaging brief"), "R2": ("s", "accounting software brief")}
+    markers = {"R1": ("o", "R1, packaging question"), "R2": ("s", "R2, accounting software question")}
     colours = {"Fable 5.2": FABLE, "Opus 5.5": OPUS}
     for row in rows:
         marker, _ = markers[row["brief"]]
