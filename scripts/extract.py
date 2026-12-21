@@ -85,12 +85,23 @@ def slim(row, study, source_run, excluded=""):
 
     Input and cache token counts exist only for runs made after the bench began recording them
     (19 November 2026); older rows leave those columns blank.
+
+    Token counts come from the run's per-model totals when the record has them, because the
+    bench's top-level token fields held only the last call for three local web app runs while
+    cost_usd is the whole run (found by the outside review, 21 December 2026).
     """
+    tokens = {"output_tokens": row.get("output_tokens"), "input_tokens": row.get("input_tokens"),
+              "cache_read_tokens": row.get("cache_read_tokens"), "cache_write_tokens": row.get("cache_write_tokens")}
+    whole_run = (row.get("model_usage") or {}).get(row["model"])
+    if whole_run:
+        tokens = {"output_tokens": whole_run.get("outputTokens"), "input_tokens": whole_run.get("inputTokens"),
+                  "cache_read_tokens": whole_run.get("cacheReadInputTokens"),
+                  "cache_write_tokens": whole_run.get("cacheCreationInputTokens")}
     return {"study": study, "source_run": source_run, "task": row["task"], "model": row["model"],
             "effort": row.get("effort") or "", "rep": row["rep"], "score": row.get("score"),
             "wall_s": row.get("wall_s"), "cost_usd": row.get("cost_usd"),
-            "output_tokens": row.get("output_tokens"), "input_tokens": row.get("input_tokens"),
-            "cache_read_tokens": row.get("cache_read_tokens"), "cache_write_tokens": row.get("cache_write_tokens"),
+            "output_tokens": tokens["output_tokens"], "input_tokens": tokens["input_tokens"],
+            "cache_read_tokens": tokens["cache_read_tokens"], "cache_write_tokens": tokens["cache_write_tokens"],
             "num_turns": row.get("num_turns"), "started": row.get("started") or "", "excluded": excluded,
             "timing_excluded": ""}
 
