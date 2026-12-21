@@ -30,7 +30,7 @@ S_VERDICTS = ["true", "partly true", "false", "not checkable from the files"]
 CHECKLIST = ["C1", "C2", "C3", "C4", "C5"]
 REPORT_SECTIONS = 8
 FIELDS = ["trial", "brief", "run", "model", "effort", "started", "wall_s", "timing_excluded", "cost_usd",
-          "output_tokens", "web_searches", "page_reads", "file_reads", "report_words", "sections_present",
+          "output_tokens", "cache_read_tokens", "cache_write_tokens", "web_searches", "page_reads", "file_reads", "report_words", "sections_present",
           "distinct_sources", "claims_found", "checked",
           "right", "wrong", "unsupported", "out_of_date", "dead_link", "hard_error_rate", "problem_rate",
           "real", "real_wrong_cause", "not_real", "could_not_check", "share_real", "client_path_calls",
@@ -133,6 +133,11 @@ def row_for(run_id, letter, kind, trial, windows):
                 "cost_usd": round(meta["cost_usd"], 4), "output_tokens": meta["output_tokens"],
                 "web_searches": tools.get("WebSearch", 0), "page_reads": tools.get("WebFetch", 0),
                 "file_reads": tools.get("Read", 0)})
+    # Cache reads cost the same per token for both models, so they explain why a long job can cost
+    # well under the price ratio; the counts are the run's whole-run totals for the asked model.
+    usage = (read_json(run_dir / "result.json").get("modelUsage") or {}).get(meta["asked_model"], {})
+    row.update({"cache_read_tokens": usage.get("cacheReadInputTokens", ""),
+                "cache_write_tokens": usage.get("cacheCreationInputTokens", "")})
     row.update(report_numbers(run_dir / "output.md"))
     checks = trial / "checks"
     if kind == "R":
